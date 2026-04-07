@@ -15,8 +15,6 @@ export interface ChatMessage {
 export class GeminiService {
   private http = inject(HttpClient);
   private authService = inject(AuthService);
-  private apiKey = 'AIzaSyBL6-Z0lzzhttCKvf0_gxsSrk7P7yoC76Q';
-
   private systemPrompt = `You are "Scholar AI", the intelligent learning partner for "The Adaptive Scholar" — a premium AI-powered education platform. 
 
 Your role:
@@ -39,7 +37,7 @@ Formatting rules:
     return `scholar_api_history_${email || 'anonymous'}`;
   }
 
-  private apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  private apiUrl = 'http://localhost:8080/api/ai/generate';
 
   constructor() {
     this.loadHistory();
@@ -76,7 +74,7 @@ Formatting rules:
       }
     };
 
-    return this.http.post<any>(`${this.apiUrl}?key=${this.apiKey}`, requestBody).pipe(
+    return this.http.post<any>(this.apiUrl, requestBody).pipe(
       map(response => {
         const aiText = response?.candidates?.[0]?.content?.parts?.[0]?.text
           || 'I could not generate a response. Please try again.';
