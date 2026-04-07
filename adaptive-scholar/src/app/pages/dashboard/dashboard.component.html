@@ -1,0 +1,310 @@
+<div class="pt-8 pb-16 px-6 md:px-10 max-w-[1600px] mx-auto">
+  <!-- Welcome Header -->
+  <section class="mb-10">
+    <div class="flex justify-between items-end">
+      <div>
+        <h1 class="text-3xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Welcome back, <span
+            class="text-primary">{{ firstName }}</span></h1>
+        <p class="text-on-surface-variant font-body">You've completed 85% of your weekly goal. Your current pace is
+          <span class="text-primary font-bold">20% faster</span> than last week.</p>
+      </div>
+      <div class="flex space-x-6">
+        <div class="text-right">
+          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Mastery Score</div>
+          <div class="text-3xl font-black font-headline text-primary">2,480 <span
+              class="text-sm font-medium text-on-surface-variant">pts</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Bento Grid -->
+  <div class="grid grid-cols-12 gap-8">
+    <!-- Left Content Column -->
+    <div class="col-span-12 lg:col-span-8 space-y-8">
+
+      <!-- AI Featured Card -->
+      <div
+        class="bg-surface-container-lowest rounded-xl p-8 ai-glow relative overflow-hidden group border border-slate-100">
+        <div
+          class="absolute -right-20 -top-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-125">
+        </div>
+        <div class="relative z-10">
+          <div class="flex items-start justify-between mb-8">
+            <div class="flex items-center space-x-4">
+              <div
+                class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white shadow-lg">
+                <span class="material-symbols-outlined text-2xl" data-icon="auto_awesome"
+                  style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              </div>
+              <div>
+                <h2 class="text-xl font-bold font-headline">Intelligent Learning Partner</h2>
+                <p class="text-on-surface-variant text-sm">Adaptive insights based on your recent activity</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-surface-container-low/50 backdrop-blur-sm rounded-xl p-6 mb-8 border border-white">
+            <p class="italic text-on-surface/80 leading-relaxed text-lg">"I've identified a knowledge gap in <span
+                class="font-bold text-secondary">Stereochemistry</span>. Would you like to review a quick summary or
+              take a targeted practice quiz?"</p>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <button routerLink="/my-learning"
+              class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-xl font-bold text-sm flex items-center space-x-2 premium-shadow hover:brightness-110 active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-base" data-icon="bolt">bolt</span>
+              <span>Quick Review</span>
+            </button>
+            <button routerLink="/quiz/1"
+              class="bg-white border border-slate-200 text-on-surface px-6 py-3 rounded-xl font-bold text-sm flex items-center space-x-2 hover:bg-slate-50 transition-all">
+              <span class="material-symbols-outlined text-base" data-icon="quiz">quiz</span>
+              <span>Start Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Courses -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold font-headline">Active Curriculum</h3>
+          <button routerLink="/courses" class="text-primary text-sm font-bold hover:underline flex items-center">
+            View All <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          @if (isLoading) {
+            <!-- Skeleton Loading Cards -->
+            <div class="bg-white rounded-xl h-64 animate-pulse border border-slate-100 flex flex-col p-6 premium-shadow">
+              <div class="w-full h-32 bg-slate-200 rounded-lg mb-4"></div>
+              <div class="w-3/4 h-6 bg-slate-200 rounded mb-2"></div>
+              <div class="w-1/2 h-4 bg-slate-200 rounded mb-4"></div>
+              <div class="w-full h-2 bg-slate-200 rounded-full mt-auto"></div>
+            </div>
+            <div class="bg-white rounded-xl h-64 animate-pulse border border-slate-100 flex flex-col p-6 premium-shadow">
+              <div class="w-full h-32 bg-slate-200 rounded-lg mb-4"></div>
+              <div class="w-3/4 h-6 bg-slate-200 rounded mb-2"></div>
+              <div class="w-1/2 h-4 bg-slate-200 rounded mb-4"></div>
+              <div class="w-full h-2 bg-slate-200 rounded-full mt-auto"></div>
+            </div>
+          } @else if (courses.length > 0) {
+            @for (course of courses; track course.id) {
+              <!-- Course Card -->
+              <a [routerLink]="['/courses', course.id]"
+                class="block bg-white rounded-xl overflow-hidden premium-shadow hover:-translate-y-1 transition-all border border-slate-100 group cursor-pointer">
+                <div class="h-40 overflow-hidden relative bg-slate-100">
+                  <img [alt]="course.title"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    [src]="course.image" (error)="course.image = '/assets/images/mern-cover.png'" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
+                    <span class="text-xs font-bold bg-white/20 backdrop-blur-md px-2 py-1 rounded">Module
+                      1/{{course.modulesCount}}</span>
+                    <span class="material-symbols-outlined text-white/80">school</span>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <h4 class="font-bold text-lg mb-2">{{course.title}}</h4>
+                  <p class="text-sm text-on-surface-variant mb-6 line-clamp-1">{{course.description}}</p>
+                  <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-bold">
+                      <span class="text-on-surface-variant">Course Progress</span>
+                      <span class="text-primary">{{course.progress}}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-primary rounded-full transition-all duration-1000"
+                        [style.width.%]="course.progress"></div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            }
+          } @else {
+            <div class="col-span-full py-12 px-6 bg-surface-container-low rounded-xl border border-dashed border-outline-variant/30 text-center">
+              <span class="material-symbols-outlined text-4xl text-outline mb-4 opacity-50">auto_stories</span>
+              <p class="text-on-surface-variant font-bold">No active curriculum found in our database.</p>
+              <p class="text-xs text-outline mt-2">Check back later for new modules.</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Learning Path Milestones -->
+      <div class="bg-white rounded-xl p-8 border border-slate-100 premium-shadow">
+        <h3 class="text-xl font-bold font-headline mb-8">Learning Path Milestones</h3>
+        <div class="relative">
+          <div class="absolute top-1/2 left-0 w-full h-0.5 bg-slate-100 -translate-y-1/2"></div>
+          <div class="relative z-10 flex justify-between">
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg mb-3">
+                <span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+              </div>
+              <div class="text-[10px] font-bold text-on-surface uppercase tracking-tight">Onboarding</div>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg mb-3">
+                <span class="material-symbols-outlined text-sm" data-icon="check">check</span>
+              </div>
+              <div class="text-[10px] font-bold text-on-surface uppercase tracking-tight">Basics</div>
+            </div>
+            <div class="flex flex-col items-center">
+              <div
+                class="w-12 h-12 rounded-full bg-white border-4 border-primary text-primary flex items-center justify-center shadow-xl mb-2 -mt-1 scale-110">
+                <span class="material-symbols-outlined" data-icon="rocket_launch"
+                  style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+              </div>
+              <div class="text-[10px] font-bold text-primary uppercase tracking-tight">Intermediate</div>
+            </div>
+            <div class="flex flex-col items-center opacity-40">
+              <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+              </div>
+              <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tight">Advanced</div>
+            </div>
+            <div class="flex flex-col items-center opacity-40">
+              <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center mb-3">
+                <span class="material-symbols-outlined text-sm" data-icon="military_tech">military_tech</span>
+              </div>
+              <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tight">Mastery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Stats Column -->
+    <div class="col-span-12 lg:col-span-4 space-y-8">
+      <!-- Weekly Mastery Detailed -->
+      <div class="bg-white rounded-xl p-8 premium-shadow border border-slate-100">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-bold font-headline">Weekly Mastery</h3>
+          <span
+            class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">+12%
+            vs LW</span>
+        </div>
+        <div class="flex justify-center mb-8">
+          <div class="relative w-44 h-44 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90">
+              <circle cx="88" cy="88" fill="transparent" r="76" stroke="#f2f4f6" stroke-width="12"></circle>
+              <circle cx="88" cy="88" fill="transparent" r="76" stroke="url(#sidebarGradient)" stroke-dasharray="477"
+                stroke-dashoffset="71.5" stroke-linecap="round" stroke-width="12"></circle>
+              <defs>
+                <linearGradient id="sidebarGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#4b41e1"></stop>
+                  <stop offset="100%" stop-color="#712ae2"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute flex flex-col items-center">
+              <span class="text-4xl font-black font-headline tracking-tighter">85%</span>
+              <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Consistency</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Focus</div>
+            <div class="text-xl font-bold">24.5h</div>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Accuracy</div>
+            <div class="text-xl font-bold text-tertiary">92%</div>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-on-surface-variant font-medium">Daily Streak</span>
+            <span class="font-bold flex items-center text-error">
+              <span class="material-symbols-outlined text-sm mr-1" data-icon="local_fire_department"
+                style="font-variation-settings: 'FILL' 1;">local_fire_department</span> 8 Days
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-on-surface-variant font-medium">Quiz Milestone</span>
+            <span class="font-bold">12/15 Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity Dynamic -->
+      <div class="bg-white rounded-xl p-8 premium-shadow border border-slate-100">
+        <h3 class="text-lg font-bold font-headline mb-6">Recent Activity</h3>
+        <div
+          class="space-y-6 relative before:absolute before:left-5 before:top-2 before:bottom-2 before:w-px before:bg-slate-100">
+          <div class="flex space-x-4 relative">
+            <div
+              class="z-10 w-10 h-10 rounded-full bg-green-50 border-2 border-white flex items-center justify-center text-green-600 flex-shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-sm" data-icon="check_circle"
+                style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <div class="text-sm font-bold">Quiz Excellence</div>
+                <div class="text-[10px] text-outline">2h ago</div>
+              </div>
+              <div class="text-xs text-on-surface-variant mt-1">92% in Organic Chemistry Basics</div>
+            </div>
+          </div>
+          <div class="flex space-x-4 relative">
+            <div
+              class="z-10 w-10 h-10 rounded-full bg-indigo-50 border-2 border-white flex items-center justify-center text-indigo-600 flex-shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-sm" data-icon="auto_fix_high"
+                style="font-variation-settings: 'FILL' 1;">auto_fix_high</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <div class="text-sm font-bold">Note Generated</div>
+                <div class="text-[10px] text-outline">5h ago</div>
+              </div>
+              <div class="text-xs text-on-surface-variant mt-1">AI summarized 'Existentialism'</div>
+            </div>
+          </div>
+          <div class="flex space-x-4 relative">
+            <div
+              class="z-10 w-10 h-10 rounded-full bg-amber-50 border-2 border-white flex items-center justify-center text-amber-600 flex-shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-sm" data-icon="stars"
+                style="font-variation-settings: 'FILL' 1;">stars</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <div class="text-sm font-bold">New Badge</div>
+                <div class="text-[10px] text-outline">Yesterday</div>
+              </div>
+              <div class="text-xs text-on-surface-variant mt-1">Unlocked 'Night Owl' Scholar</div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="w-full mt-8 py-3 bg-slate-50 text-on-surface-variant text-xs font-bold rounded-xl hover:bg-slate-100 transition-colors uppercase tracking-widest border border-slate-100">
+          Full History
+        </button>
+      </div>
+
+      <!-- Recommended Content Section -->
+      <a routerLink="/courses/3"
+        class="block bg-gradient-to-br from-slate-900 to-indigo-950 rounded-xl p-6 text-white shadow-xl overflow-hidden relative group cursor-pointer hover:shadow-2xl transition-all">
+        <div class="absolute top-0 right-0 p-4 opacity-20 transition-transform group-hover:scale-110">
+          <span class="material-symbols-outlined text-5xl" data-icon="lightbulb">lightbulb</span>
+        </div>
+        <h4 class="text-sm font-bold uppercase tracking-widest text-indigo-300 mb-4">Recommended</h4>
+        <div class="space-y-4">
+          <div class="p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+            <div class="text-xs font-bold mb-1">Advanced Logic Systems</div>
+            <div class="text-[10px] text-white/60">New Course based on your profile</div>
+          </div>
+          <div class="p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+            <div class="text-xs font-bold mb-1">Neurobiology of Memory</div>
+            <div class="text-[10px] text-white/60">Top rated in Science</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Floating AI Trigger -->
+<button routerLink="/ai-assistant"
+  class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center orb-glow z-50 hover:scale-110 active:scale-95 transition-all group">
+  <span class="material-symbols-outlined text-3xl group-hover:rotate-12 transition-transform" data-icon="auto_awesome"
+    style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>

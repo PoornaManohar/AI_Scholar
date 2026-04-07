@@ -1,0 +1,110 @@
+<div class="bg-background font-body text-on-surface min-h-screen flex items-center justify-center p-6">
+  <main class="w-full max-w-6xl flex flex-col md:flex-row bg-surface-container-low rounded-xl overflow-hidden shadow-2xl shadow-on-surface/5 min-h-[700px]">
+    <!-- Visual Section -->
+    <section class="hidden md:flex md:w-5/12 bg-primary relative overflow-hidden flex-col justify-end p-12">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90"></div>
+      <div class="absolute inset-0 mix-blend-overlay opacity-20 pointer-events-none">
+        <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClyLLt2BAtrFvXiAAf5Sd651iVMHpywZAyDJpGmM9gna5nmk_DycPJ_S-VNGE9w9zdobl5Q8tEpx4pOkCnDMEMVMfAA_gStwcP6wIePZLJpcOUgzChafTwPvIxGOq8sqnR7Kyk3xSGWVNfQt2PfbcYxMeeC8X6aCpWpYJYMn9ZcbNGr5Oxm3d1QU_oAYDgEcbZuVSw-9d1KpljfOfqk-rIUCpl-0lIhtIxNlemIikFaGqdi-bZq3dLEWsDu3CmDB5_OiZBojWQRps" alt="Abstract design" />
+      </div>
+      <div class="relative z-10 space-y-6">
+        <div class="inline-flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl" style="font-variation-settings: 'FILL' 1;">school</span>
+          <h1 class="font-headline font-extrabold text-white text-3xl tracking-tight">The Adaptive Scholar</h1>
+        </div>
+        <p class="text-on-primary-container text-lg font-medium leading-relaxed max-w-sm">
+          Step into <span class="text-white italic">The Cognitive Gallery</span>—where AI curates your learning path with surgical precision.
+        </p>
+        <div class="flex gap-2 pt-8">
+          <div class="h-1 w-12 bg-white rounded-full"></div>
+          <div class="h-1 w-2 bg-on-primary-container/30 rounded-full"></div>
+          <div class="h-1 w-2 bg-on-primary-container/30 rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="w-full md:w-7/12 bg-surface-container-lowest flex flex-col justify-center px-8 md:px-20 py-12 relative">
+      <div class="absolute top-8 right-8 hidden lg:block">
+        <div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">auto_awesome</span>
+          94% Learning Retention Rate
+        </div>
+      </div>
+
+      <div class="max-w-md w-full mx-auto space-y-10">
+        <header class="space-y-2">
+          <h2 class="font-headline text-4xl font-bold text-on-surface tracking-tight">Begin Your Journey</h2>
+          <p class="text-on-surface-variant font-medium">Create your scholarly profile to unlock personalized learning modules.</p>
+        </header>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="mb-4 p-3 bg-error-container text-on-error-container border border-error/20 rounded-lg text-sm font-semibold flex items-start gap-2">
+          <span class="material-symbols-outlined text-error">error</span>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <form class="space-y-6" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+          <!-- Name -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-outline uppercase tracking-widest ml-1" for="name">Full Name</label>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">person</span>
+              <input class="w-full h-14 pl-12 pr-4 bg-surface-container-low border-none rounded-lg focus:ring-0 focus:bg-surface-container-lowest transition-all placeholder:text-outline-variant font-medium text-on-surface"
+                     id="name" name="name" placeholder="E.g. Julian Voss" type="text" [(ngModel)]="userData.name" required />
+              <div class="absolute bottom-0 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-focus-within:w-full"></div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-outline uppercase tracking-widest ml-1" for="reg-email">Academic Email</label>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">alternate_email</span>
+              <input class="w-full h-14 pl-12 pr-4 bg-surface-container-low border-none rounded-lg focus:ring-0 focus:bg-surface-container-lowest transition-all placeholder:text-outline-variant font-medium text-on-surface"
+                     id="reg-email" name="email" placeholder="scholar@institution.edu" type="email" [(ngModel)]="userData.email" required />
+              <div class="absolute bottom-0 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-focus-within:w-full"></div>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="space-y-1.5">
+            <label class="text-xs font-bold text-outline uppercase tracking-widest ml-1" for="reg-password">Secure Password</label>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock_open</span>
+              <input class="w-full h-14 pl-12 pr-4 bg-surface-container-low border-none rounded-lg focus:ring-0 focus:bg-surface-container-lowest transition-all placeholder:text-outline-variant font-medium text-on-surface"
+                     id="reg-password" name="password" placeholder="••••••••" type="password" [(ngModel)]="userData.password" required />
+              <div class="absolute bottom-0 left-0 h-[2px] w-0 bg-primary transition-all duration-300 group-focus-within:w-full"></div>
+            </div>
+          </div>
+
+          <!-- Terms -->
+          <div class="flex items-start gap-3 px-1">
+            <input class="mt-1 rounded text-primary focus:ring-primary-container border-outline-variant bg-surface-container-low" id="terms" type="checkbox" />
+            <label class="text-sm text-on-surface-variant leading-snug" for="terms">
+              I agree to the <a class="text-primary font-semibold hover:underline" href="#">Terms of Service</a> and allow AI processing of my learning behavior.
+            </label>
+          </div>
+
+          <!-- CTA -->
+          <button type="submit" [disabled]="registerForm.invalid || isLoading"
+                  class="w-full h-14 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-lg shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed">
+            <span *ngIf="!isLoading">Create Scholar Account</span>
+            <span *ngIf="isLoading">Creating account...</span>
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" *ngIf="!isLoading">arrow_forward</span>
+            <span class="material-symbols-outlined animate-spin" *ngIf="isLoading">progress_activity</span>
+          </button>
+        </form>
+
+        <!-- Footer Link -->
+        <footer class="pt-6 border-t border-outline-variant/10 text-center">
+          <p class="text-on-surface-variant font-medium">
+            Already have a seat in the gallery?
+            <a class="text-primary font-bold ml-1 hover:text-primary-container transition-colors" routerLink="/login">Sign in here</a>
+          </p>
+        </footer>
+      </div>
+
+      <div class="absolute bottom-0 right-0 w-32 h-32 bg-secondary-container/10 rounded-tl-[100px] pointer-events-none"></div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,125 @@
+<section class="p-8 max-w-7xl mx-auto">
+  <!-- Hero Profile Section -->
+  <div class="flex flex-col lg:flex-row gap-12 items-start mb-16">
+    <!-- Profile Image -->
+    <div class="relative flex-shrink-0">
+      <div class="w-48 h-48 rounded-xl overflow-hidden shadow-2xl rotate-3 bg-surface-container-lowest p-2">
+        <img alt="Profile" class="w-full h-full object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSDOOLCZkzNfvrCWjb9H4NorpyMkne67WK_UjyRVVzCWo7y-KqyAU0hBizK8zEsHAtNI5qCHhyNAT6cJa35JiC_GQPymdmVZNZ64FKSJdtLw87Fi-56QZaQBZySETStVZVnAwyJMQplY9Mih4yp3vQmR6eLHKhTYdi0onxw88CYO3628DDTjcbuTY_3GsZAfRERe_TrlpOmf_Q0RBdquLJmkwShP5xZueEu1IX2nX7qrSqMHTUjNncW11dz7VgIIC5tEg5PnI2SsM" />
+      </div>
+      <div class="absolute -bottom-4 -right-4 bg-primary p-4 rounded-xl shadow-xl -rotate-3">
+        <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+      </div>
+    </div>
+
+    <!-- User Info -->
+    <div class="flex-1 pt-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h2 class="text-5xl font-black font-headline tracking-tight text-on-surface mb-2">{{ user?.name || 'Guest User' }}</h2>
+          <p class="text-on-surface-variant text-lg font-medium mb-4">{{ user?.email || 'Not authenticated' }}</p>
+          <div class="flex gap-2 mb-6">
+            <span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-bold rounded-full uppercase tracking-tighter">Premium Learner</span>
+            <span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold rounded-full uppercase tracking-tighter">AI Beta Access</span>
+          </div>
+        </div>
+        <button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-lg font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">edit</span>
+          Edit Profile
+        </button>
+      </div>
+      <!-- Bio Glass Panel -->
+      <div class="mt-8 glass-panel p-6 rounded-xl border-l-4 border-primary shadow-sm">
+        <h4 class="text-xs font-black uppercase tracking-widest text-primary mb-2">Learning Philosophy</h4>
+        <p class="text-on-surface font-medium leading-relaxed italic">"Pursuing the intersection of Neural Networks and Cognitive Psychology. Always curious, forever a student of the digital age."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bento Grid Statistics -->
+  <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:h-[400px]">
+    <!-- Large Stat Card -->
+    <div class="md:col-span-2 md:row-span-2 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between group hover:bg-primary transition-all duration-500">
+      <div>
+        <span class="material-symbols-outlined text-4xl text-primary group-hover:text-white transition-colors">auto_awesome</span>
+        <h3 class="text-2xl font-bold font-headline mt-4 group-hover:text-white transition-colors">Cognitive Progress</h3>
+      </div>
+      <div class="mt-8">
+        <div class="flex justify-between items-end mb-4">
+          <span class="text-5xl font-black font-headline group-hover:text-white transition-colors">84%</span>
+          <span class="text-sm font-medium text-on-surface-variant group-hover:text-primary-fixed transition-colors">Target: 90% Mastery</span>
+        </div>
+        <div class="h-4 bg-secondary-fixed rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-primary to-primary-container w-[84%] rounded-full group-hover:from-white group-hover:to-white/80"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hours Learned -->
+    <div class="bg-surface-container-low p-6 rounded-xl border border-transparent hover:border-outline-variant/30 transition-all">
+      <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Active Learning</p>
+      <h4 class="text-3xl font-black font-headline">128<span class="text-sm font-medium text-on-surface-variant ml-1">hrs</span></h4>
+      <div class="mt-4 flex items-center gap-1 text-primary text-xs font-bold">
+        <span class="material-symbols-outlined text-xs">trending_up</span>
+        +12% this month
+      </div>
+    </div>
+
+    <!-- Certificates -->
+    <div class="bg-surface-container-low p-6 rounded-xl border border-transparent hover:border-outline-variant/30 transition-all">
+      <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Credentials</p>
+      <h4 class="text-3xl font-black font-headline">12</h4>
+      <div class="mt-4 flex items-center gap-1 text-tertiary text-xs font-bold">
+        <span class="material-symbols-outlined text-xs">workspace_premium</span>
+        2 pending review
+      </div>
+    </div>
+
+    <!-- Streak -->
+    <div class="md:col-span-2 bg-secondary-container/10 p-6 rounded-xl flex items-center justify-between overflow-hidden relative group">
+      <div class="relative z-10">
+        <p class="text-xs font-bold text-secondary uppercase tracking-widest mb-1">Daily Streak</p>
+        <h4 class="text-4xl font-black font-headline text-on-secondary-container">14 Days</h4>
+      </div>
+      <span class="material-symbols-outlined text-[120px] text-secondary/10 absolute -right-4 -bottom-4 rotate-12 group-hover:scale-110 transition-transform duration-700" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+    </div>
+  </div>
+
+  <!-- Recent Achievements -->
+  <div class="mt-16">
+    <div class="flex justify-between items-center mb-8">
+      <h3 class="text-2xl font-black font-headline tracking-tight">Recent Achievements</h3>
+      <button class="text-primary font-bold text-sm hover:underline">View All Gallery</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-white transition-all shadow-sm">
+        <div class="w-16 h-16 rounded-lg bg-tertiary-fixed flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-tertiary-fixed-variant text-3xl">psychology</span>
+        </div>
+        <div>
+          <h5 class="font-bold text-on-surface leading-tight">Deep Thinker</h5>
+          <p class="text-xs text-on-surface-variant">Completed 5 Advanced AI modules in one week.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-white transition-all shadow-sm">
+        <div class="w-16 h-16 rounded-lg bg-primary-fixed flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-primary-fixed-variant text-3xl">diversity_3</span>
+        </div>
+        <div>
+          <h5 class="font-bold text-on-surface leading-tight">Knowledge Sharer</h5>
+          <p class="text-xs text-on-surface-variant">Answered 50+ questions in the global community.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-surface-container-low hover:bg-white transition-all shadow-sm">
+        <div class="w-16 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-on-surface-variant text-3xl">timer</span>
+        </div>
+        <div>
+          <h5 class="font-bold text-on-surface leading-tight">Early Bird</h5>
+          <p class="text-xs text-on-surface-variant">Logged in before 6 AM for 7 consecutive days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h-24"></div>
+</section>
